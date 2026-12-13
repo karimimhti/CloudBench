@@ -48,27 +48,40 @@ def genetic_schedule(
     task_count = len(tasks)
     vm_count = len(vms)
 
+    # Evalutes the quality of each chromosome (based on makespan)
+    # Best result -> lower makespan
     def fitness(chromosome):
         result = evaluate_schedule(tasks, vms, chromosome.tolist())
         return result["makespan"]
 
-    # Initialize population
+    # Initialize population (Generate chromosome)
     population = rng.integers(0, vm_count, size=(population_size, task_count))
+
+    # population = [
+    #     [1, 0, 2, 1, 0], -> Gene: T0 -> VM1
+    #     [0, 0, 1, 2, 1],
+    #     [2, 1, 0, 0, 2],
+    #     [1, 2, 2, 0, 1],
+    # ]
 
     best_history = []
 
     for generation in range(generations):
 
-        # Evaluate population
+        # Fitness: evaluate population
         scores = np.array([fitness(chromosome) for chromosome in population])
 
         # Sort by ascending Makespan
         sorted_indices = np.argsort(scores)
 
-        population = population[sorted_indices]
+        population = population[
+            sorted_indices
+        ]  # Rewrire the population with sorted chromosomes
         scores = scores[sorted_indices]
 
-        best_history.append(float(scores[0]))
+        best_history.append(
+            float(scores[0])
+        )  # Save the best makespan of the current generation
 
         # Elitism
         new_population = [chromosome.copy() for chromosome in population[:elite_size]]
@@ -83,16 +96,16 @@ def genetic_schedule(
 
             return population[winner].copy()
 
-        # Generate offspring
         while len(new_population) < population_size:
 
+            # Parent Selection
             parent1 = select_parent()
             parent2 = select_parent()
 
             child1 = parent1.copy()
             child2 = parent2.copy()
 
-            # Single-point crossover
+            # Crossover
             if task_count > 1 and rng.random() < crossover_rate:
 
                 point = rng.integers(1, task_count)
@@ -100,6 +113,12 @@ def genetic_schedule(
                 child1 = np.concatenate([parent1[:point], parent2[point:]])
 
                 child2 = np.concatenate([parent2[:point], parent1[point:]])
+
+            # Example:
+            # Parent 1: [0, 1, 2, 0, 1]
+            # Parent 2: [1, 2, 0, 1, 2]
+            # Child 1:  [1, 2, 0, 0, 1]
+            # Child 2:  [0, 1, 2, 1, 2]
 
             # Mutation
             for child in (child1, child2):
@@ -113,12 +132,19 @@ def genetic_schedule(
                         0, vm_count, size=mutation_count
                     )
 
-                new_population.append(child)
+                new_population.append(child)  # Add childs to the new population
 
                 if len(new_population) >= population_size:
                     break
 
-        population = np.array(new_population)
+            # Example:
+            # child = [1, 0, 0, 2, 1]
+            # child = [1, 2, 0, 2, 1]
+            #         [False, True, False, False, False]
+
+        population = np.array(
+            new_population
+        )  # Overwrite the population with the new population
 
     # Final evaluation
     final_scores = np.array([fitness(chromosome) for chromosome in population])

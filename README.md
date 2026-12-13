@@ -15,6 +15,34 @@ CloudBench is a Python-based university project developed as part of the Cloud C
 - Interactive charts using Plotly
 - Web-based dashboard using Streamlit
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    A["Experiment Setup"] --> B["Data Generation"]
+
+    subgraph S["Scheduling Algorithms"]
+        direction TB
+        C["Random"]
+        D["Greedy"]
+        E["Genetic"]
+        F["Softmax-based ALB"]
+    end
+
+    B --> C
+    B --> D
+    B --> E
+    B --> F
+
+    C --> G["Schedule Evaluation"]
+    D --> G
+    E --> G
+    F --> G
+
+    G --> H["Performance Analysis"]
+    H --> I["Reports & Dashboard"]
+```
+
 ## Scheduling Algorithms
 
 CloudBench currently implements four scheduling algorithms:

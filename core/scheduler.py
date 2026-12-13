@@ -39,13 +39,16 @@ def evaluate_schedule(
 
         vm = vms[vm_index]
 
+        # Calculate execution time of the task on the VM
         execution_time = calculate_execution_time(task, vm)
 
+        # Sums up the execution time for each VM
         vm_completion_times[vm_index] += execution_time
         vm_task_counts[vm_index] += 1
 
         task_execution_times.append(execution_time)
 
+    # Calculate makespan
     makespan = max(vm_completion_times, default=0.0)
 
     return {

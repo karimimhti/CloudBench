@@ -32,7 +32,7 @@ def llm_schedule(
     task_count = len(tasks)
     vm_count = len(vms)
 
-    # Precompute execution times
+    # Calculate execition time for each Task on each VM
     durations = [[task.mi / vm.mips for vm in vms] for task in tasks]
 
     best_assignments = None
@@ -41,13 +41,18 @@ def llm_schedule(
 
     for _ in range(restarts):
 
-        assignments = [-1] * task_count
+        assignments = [-1] * task_count  # -1 means unassigned
         vm_loads = [0.0] * vm_count
 
-        # Randomize task order, then prioritize larger tasks
+        # Example:
+        # assignments: [-1, -1, -1]
+        # vm_loads: [0.0, 0.0]
+
+        # Generate an index of tasks and sort randomly
         task_order = list(range(task_count))
         rng.shuffle(task_order)
 
+        # Sort by MI (decreasing)
         task_order.sort(
             key=lambda i: tasks[i].mi,
             reverse=True,
@@ -80,9 +85,11 @@ def llm_schedule(
                 k=1,
             )[0]
 
-            assignments[task_index] = selected_vm
+            assignments[task_index] = selected_vm  # Store Task assignment to VM
 
-            vm_loads[selected_vm] += durations[task_index][selected_vm]
+            vm_loads[selected_vm] += durations[task_index][
+                selected_vm
+            ]  # Update VM load
 
         result = evaluate_schedule(
             tasks,

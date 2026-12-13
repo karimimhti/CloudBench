@@ -188,32 +188,32 @@ else:
     st.divider()
 
     # Improvement
-    st.subheader("Improvement over Greedy")
+    # st.subheader("Improvement over Greedy")
 
-    st.dataframe(
-        improvement[
-            [
-                "scenario",
-                "task_count",
-                "vm_count",
-                "algorithm",
-                "improvement_percent",
-            ]
-        ].round(4),
-        use_container_width=True,
-        hide_index=True,
-    )
+    # st.dataframe(
+    #     improvement[
+    #         [
+    #             "scenario",
+    #             "task_count",
+    #             "vm_count",
+    #             "algorithm",
+    #             "improvement_percent",
+    #         ]
+    #     ].round(4),
+    #     use_container_width=True,
+    #     hide_index=True,
+    # )
 
-    st.divider()
+    # st.divider()
 
     # Raw Results
-    with st.expander("View Raw Experiment Results"):
+    # with st.expander("View Raw Experiment Results"):
 
-        st.dataframe(
-            results,
-            use_container_width=True,
-            hide_index=True,
-        )
+    #     st.dataframe(
+    #         results,
+    #         use_container_width=True,
+    #         hide_index=True,
+    #     )
 
     # Downloads
     st.divider()
