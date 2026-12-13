@@ -102,7 +102,6 @@ The following metrics are used for evaluation:
 - **Maximum Makespan:** Worst Makespan obtained.
 - **Standard Deviation:** Measures the variation in results.
 - **Runtime:** Time required by each scheduling algorithm.
-- **Improvement:** Percentage difference in Makespan relative to the Greedy algorithm.
 
 ## Requirements
 
